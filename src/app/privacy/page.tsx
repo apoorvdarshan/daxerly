@@ -46,8 +46,11 @@ export default function PrivacyPage() {
                 requests, and issues to generate your daily work receipts.
               </li>
               <li>
-                <strong className="text-zinc-300">Usage data:</strong> we collect basic usage analytics
-                such as pages visited and features used to improve the service.
+                <strong className="text-zinc-300">Usage data:</strong> we use Cloudflare Web Analytics
+                to see how many people visit and which pages they view. It sets no cookies, stores
+                nothing on your device and doesn&apos;t follow you to other sites. We only see
+                totals, such as page views, referring sites, countries, browser and device types,
+                and page load times.
               </li>
               <li>
                 <strong className="text-zinc-300">Visit counter:</strong> the visitor count on our
