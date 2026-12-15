@@ -12,16 +12,25 @@ updates:
         patterns:
           - prisma
           - "@prisma/*"
+      # tailwindcss and @tailwindcss/postcss are released together and must stay
+      # on the same version, so their updates, majors included, come in one PR.
+      tailwind:
+        patterns:
+          - tailwindcss
+          - "@tailwindcss/*"
       # Other minor and patch bumps arrive together in one PR; each other
       # major version bump gets a PR of its own.
       npm-minor-and-patch:
         patterns:
           - "*"
         # Dependabot puts a dependency in the most specific group it matches,
-        # so the Prisma packages must be left out here to land in "prisma".
+        # so the Prisma and Tailwind packages must be left out here to land in
+        # "prisma" and "tailwind".
         exclude-patterns:
           - prisma
           - "@prisma/*"
+          - tailwindcss
+          - "@tailwindcss/*"
         update-types:
           - minor
           - patch
