@@ -15,6 +15,13 @@ updates:
       # Other minor and patch bumps arrive together in one PR; each other
       # major version bump gets a PR of its own.
       npm-minor-and-patch:
+        patterns:
+          - "*"
+        # Dependabot puts a dependency in the most specific group it matches,
+        # so the Prisma packages must be left out here to land in "prisma".
+        exclude-patterns:
+          - prisma
+          - "@prisma/*"
         update-types:
           - minor
           - patch
