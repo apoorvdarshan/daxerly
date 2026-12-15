@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession, signIn, signOut } from "next-auth/react";
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Receipt, { ReceiptData } from "@/components/Receipt";
 import { toPng } from "html-to-image";
@@ -43,28 +43,26 @@ function DashboardContent() {
   const [pageReady, setPageReady] = useState(false);
   const receiptRef = useRef<HTMLDivElement>(null);
 
-  const fetchData = useCallback(async () => {
-    const [connRes, recRes] = await Promise.all([
-      fetch("/api/connections"),
-      fetch("/api/receipts"),
-    ]);
-    if (connRes.ok) {
-      const data = await connRes.json();
-      setConnections(data);
-    }
-    setConnectionsLoaded(true);
-    if (recRes.ok) {
-      const data = await recRes.json();
-      setReceipts(data);
-      if (data.length > 0) setLatestReceipt(data[0]);
-    }
-    setPageReady(true);
-  }, []);
-
   useEffect(() => {
     if (status === "unauthenticated") router.push("/");
-    if (session) fetchData();
-  }, [session, status, router, fetchData]);
+    if (!session) return;
+    // Set state from the fetch callback, not synchronously in the effect body.
+    Promise.all([fetch("/api/connections"), fetch("/api/receipts")]).then(
+      async ([connRes, recRes]) => {
+        if (connRes.ok) {
+          const data = await connRes.json();
+          setConnections(data);
+        }
+        setConnectionsLoaded(true);
+        if (recRes.ok) {
+          const data = await recRes.json();
+          setReceipts(data);
+          if (data.length > 0) setLatestReceipt(data[0]);
+        }
+        setPageReady(true);
+      }
+    );
+  }, [session, status, router]);
 
   const [generateError, setGenerateError] = useState<string | null>(null);
 

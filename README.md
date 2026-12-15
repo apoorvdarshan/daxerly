@@ -17,7 +17,7 @@ receipt — with an estimated dollar value for everything you shipped.
 &nbsp;
 [![License: MIT](https://img.shields.io/badge/License-MIT-E5A411?style=for-the-badge)](LICENSE)
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io)
@@ -66,7 +66,7 @@ completely **free**.
 
 ## 🛠 Tech Stack
 
-- **Framework:** Next.js 14 (App Router) · React 18 · TypeScript
+- **Framework:** Next.js 16 (App Router) · React 19 · TypeScript
 - **Styling:** Tailwind CSS
 - **Auth:** NextAuth.js v4 (GitHub) with the Prisma adapter and database sessions
 - **Database:** PostgreSQL on [Neon](https://neon.tech), via Prisma 5

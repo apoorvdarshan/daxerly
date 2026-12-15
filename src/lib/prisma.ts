@@ -1,4 +1,7 @@
-import { PrismaClient } from "@prisma/client/wasm";
+// OpenNext bundles @prisma/client with the workerd export condition, which selects
+// Prisma's WASM client on Workers. (The "@prisma/client/wasm" subpath has no ESM
+// entry file, so Turbopack cannot resolve it.)
+import { PrismaClient } from "@prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
 
 function createPrismaClient(): PrismaClient {
