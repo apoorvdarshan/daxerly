@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-zinc-500 text-xs mb-12">
-          Last updated: July 1, 2026
+          Last updated: December 15, 2026
         </p>
 
         <section className="space-y-8 text-zinc-400">
@@ -48,6 +48,12 @@ export default function PrivacyPage() {
               <li>
                 <strong className="text-zinc-300">Usage data:</strong> we collect basic usage analytics
                 such as pages visited and features used to improve the service.
+              </li>
+              <li>
+                <strong className="text-zinc-300">Visit counter:</strong> the visitor count on our
+                home page counts visits anonymously: your IP address and browser type are used only
+                as a salted hash, kept for six hours, to avoid counting the same visit twice; it sets
+                no cookies, and your browser stores just the date it was last counted.
               </li>
             </ul>
           </div>

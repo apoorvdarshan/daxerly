@@ -3,6 +3,7 @@
 import { useSession, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Receipt from "@/components/Receipt";
+import VisitCounter from "@/components/VisitCounter";
 import { mockReceipt } from "@/lib/mock-data";
 
 const integrations = [
@@ -177,6 +178,7 @@ export default function LandingPage() {
             <a href="https://github.com/apoorvdarshan/daxerly" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-400 transition-colors">GitHub</a>
             <span className="text-zinc-800">|</span>
             <a href="https://www.linkedin.com/in/apoorvdarshan/" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-400 transition-colors">LinkedIn</a>
+            <VisitCounter className="basis-full sm:basis-auto sm:ml-auto" />
           </div>
         </div>
       </footer>
