@@ -11,7 +11,7 @@
     "deploy": "npx wrangler deploy"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@next-auth/prisma-adapter": "^1.0.7",
     "@octokit/rest": "^22.0.1",
     "@prisma/adapter-neon": "^6.19.3",
