@@ -12,3 +12,10 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # eslint-config-next 16.5.1 accepts TypeScript only below 6.1 (its
+      # optional peer range is ">=4.8.4 <6.1.0"), so npm ci fails with
+      # TypeScript 7. Remove this once eslint-config-next supports it.
+      - dependency-name: typescript
+        versions:
+          - ">=7.0.0"
