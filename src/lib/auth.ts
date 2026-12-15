@@ -3,7 +3,13 @@ import GitHubProvider from "next-auth/providers/github";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { prisma } from "./prisma";
 
-const prismaAdapter = PrismaAdapter(prisma);
+// @next-auth/prisma-adapter types its argument as @prisma/client's default
+// (prisma-client-js) PrismaClient, which Prisma 7's prisma-client generator no longer
+// produces. At runtime it only calls the user, account, session and verificationToken
+// delegates, which the generated client provides.
+const prismaAdapter = PrismaAdapter(
+  prisma as unknown as Parameters<typeof PrismaAdapter>[0],
+);
 const originalLinkAccount = prismaAdapter.linkAccount!;
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any */
 prismaAdapter.linkAccount = (account: any) => {

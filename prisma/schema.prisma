@@ -1,11 +1,17 @@
+// Prisma ORM 7: the client is generated into src/generated/prisma (gitignored) by
+// `prisma generate`, which `npm run build` runs first. runtime = "cloudflare" makes
+// the generated client load its query compiler the way Cloudflare Workers allow, and
+// the "small" compiler build keeps the Worker about as small as it was on Prisma 6.
 generator client {
-  provider   = "prisma-client-js"
-  engineType = "client"
+  provider      = "prisma-client"
+  output        = "../src/generated/prisma"
+  runtime       = "cloudflare"
+  compilerBuild = "small"
 }
 
+// The connection URL lives in prisma.config.ts.
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {

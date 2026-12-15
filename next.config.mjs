@@ -1,5 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Since Next.js 16.4, Turbopack traces every installed package into routes that
+  // import a .wasm module (https://github.com/vercel/next.js/issues/100314). Prisma 7's
+  // generated client imports its query compiler as one, and OpenNext bundles every
+  // traced .wasm file into the Worker, which then exceeds Cloudflare's size limit.
+  // Keep the .wasm files of the Prisma CLI and other dev tools out of those traces.
+  // Remove this once the Next.js issue is fixed.
+  outputFileTracingExcludes: {
+    "*": [
+      "node_modules/prisma/**",
+      "node_modules/@prisma/dev/**",
+      "node_modules/@electric-sql/**",
+      "node_modules/miniflare/**",
+      "node_modules/next/dist/compiled/@mswjs/interceptors/ClientRequest/llhttp/**",
+      "node_modules/next/dist/compiled/source-map08/mappings.wasm",
+    ],
+  },
   async headers() {
     return [
       {

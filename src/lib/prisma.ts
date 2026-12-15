@@ -1,7 +1,7 @@
-// OpenNext bundles @prisma/client with the workerd export condition, which selects
-// Prisma's WASM client on Workers. (The "@prisma/client/wasm" subpath has no ESM
-// entry file, so Turbopack cannot resolve it.)
-import { PrismaClient } from "@prisma/client";
+// Prisma ORM 7 client, generated into src/generated/prisma by `prisma generate`.
+// Its runtime = "cloudflare" build (see prisma/schema.prisma) imports the query
+// compiler as a WebAssembly module, which Turbopack bundles for the Worker.
+import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
 
 function createPrismaClient(): PrismaClient {

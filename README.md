@@ -20,7 +20,7 @@ receipt — with an estimated dollar value for everything you shipped.
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io)
+[![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io)
 [![Neon Postgres](https://img.shields.io/badge/Neon_Postgres-16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech)
 [![NextAuth](https://img.shields.io/badge/NextAuth.js-4-000000?style=for-the-badge)](https://next-auth.js.org)
 
@@ -69,7 +69,7 @@ completely **free**.
 - **Framework:** Next.js 16 (App Router) · React 19 · TypeScript
 - **Styling:** Tailwind CSS
 - **Auth:** NextAuth.js v4 (GitHub) with the Prisma adapter and database sessions
-- **Database:** PostgreSQL on [Neon](https://neon.tech), via Prisma 5
+- **Database:** PostgreSQL on [Neon](https://neon.tech), via Prisma 7
 - **Image export:** html-to-image (receipts → PNG)
 - **Hosting:** Vercel
 
