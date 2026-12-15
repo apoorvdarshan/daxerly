@@ -100,7 +100,7 @@ export default function ReceiptClient({ id }: { id: string }) {
       <div className="noise-overlay" />
 
       {/* Ambient glow */}
-      <div className="fixed top-[10%] left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-accent/[0.03] rounded-full blur-[100px] pointer-events-none" />
+      <div className="fixed top-[10%] left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-accent/3 rounded-full blur-[100px] pointer-events-none" />
 
       {/* ── Nav ─────────────────────────────── */}
       <nav className="relative z-10 flex items-center justify-center px-8 lg:px-12 py-5 max-w-5xl mx-auto">

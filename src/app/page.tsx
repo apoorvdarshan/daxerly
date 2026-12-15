@@ -46,8 +46,8 @@ export default function LandingPage() {
       <div className="noise-overlay" />
 
       {/* Ambient glow */}
-      <div className="fixed top-[-30%] right-[-10%] w-[600px] h-[600px] bg-accent/[0.03] rounded-full blur-[120px] pointer-events-none" />
-      <div className="fixed bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-accent/[0.02] rounded-full blur-[100px] pointer-events-none" />
+      <div className="fixed top-[-30%] right-[-10%] w-[600px] h-[600px] bg-accent/3 rounded-full blur-[120px] pointer-events-none" />
+      <div className="fixed bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-accent/2 rounded-full blur-[100px] pointer-events-none" />
 
       {/* ── Nav ────────────────────────────── */}
       <nav className="relative z-10 flex items-center justify-between px-8 lg:px-12 py-6 max-w-7xl mx-auto">
@@ -67,7 +67,7 @@ export default function LandingPage() {
 
       {/* ── Hero ───────────────────────────── */}
       <main className="relative z-10 max-w-7xl mx-auto px-8 lg:px-12 pt-12 lg:pt-24 pb-32">
-        <div className="grid lg:grid-cols-[1fr,440px] gap-16 lg:gap-24 items-start">
+        <div className="grid lg:grid-cols-[1fr_440px] gap-16 lg:gap-24 items-start">
           {/* Left column */}
           <div className="pt-4 lg:pt-12 stagger">
             {/* Eyebrow */}
@@ -79,7 +79,7 @@ export default function LandingPage() {
             </div>
 
             {/* Headline */}
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.95] tracking-tight">
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.95] sm:leading-none tracking-tight">
               <span className="text-foreground">Your work</span>
               <br />
               <span className="text-foreground">has a</span>
@@ -88,7 +88,7 @@ export default function LandingPage() {
             </h1>
 
             {/* Subhead */}
-            <p className="mt-8 text-base sm:text-lg text-zinc-500 max-w-md leading-relaxed font-body">
+            <p className="mt-8 text-base sm:text-lg text-zinc-500 max-w-md leading-relaxed sm:leading-7 font-body">
               Connect your GitHub account. We pull your last 24 hours of activity
               and print it as a thermal receipt — with an estimated dollar value
               for everything you shipped.
@@ -138,7 +138,7 @@ export default function LandingPage() {
           <div className="flex justify-center lg:justify-end relative">
             {/* Glow behind receipt */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-[300px] h-[500px] bg-accent/[0.04] blur-[80px] rounded-full" />
+              <div className="w-[300px] h-[500px] bg-accent/4 blur-[80px] rounded-full" />
             </div>
 
             <div className="relative animate-float receipt-glow">

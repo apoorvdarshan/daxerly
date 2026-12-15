@@ -168,7 +168,7 @@ function DashboardContent() {
 
       {/* ── Main ────────────────────────────── */}
       <main className="relative z-10 max-w-[1440px] mx-auto px-8 lg:px-12 py-10">
-        <div className="grid lg:grid-cols-[1fr,440px] gap-12 lg:gap-20">
+        <div className="grid lg:grid-cols-[1fr_440px] gap-12 lg:gap-20">
           {/* ── Left Column ──────────────────── */}
           <div className="space-y-10 stagger">
             {/* Section: Connected Tools */}
@@ -208,7 +208,7 @@ function DashboardContent() {
                       </div>
 
                       {!connectionsLoaded ? (
-                        <div className="h-4 w-16 bg-zinc-800/50 animate-pulse rounded" />
+                        <div className="h-4 w-16 bg-zinc-800/50 animate-pulse rounded-sm" />
                       ) : connected ? (
                         <div className="flex items-center gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />

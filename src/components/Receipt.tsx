@@ -143,7 +143,7 @@ const Receipt = forwardRef<HTMLDivElement, { data: ReceiptData; animate?: boolea
             <span className="tabular-nums">{fmt(tax)}</span>
           </div>
 
-          <div className="my-2 border-t border-ink/10" />
+          <div className="border-t border-ink/10" />
 
           {/* Grand Total */}
           <div className="flex justify-between items-baseline pt-1">
@@ -166,7 +166,7 @@ const Receipt = forwardRef<HTMLDivElement, { data: ReceiptData; animate?: boolea
           </div>
 
           {/* Barcode */}
-          <div className="flex justify-center items-end gap-[1px] py-3">
+          <div className="flex justify-center items-end gap-px py-3">
             {barcode.map((val, i) => (
               <div
                 key={i}
