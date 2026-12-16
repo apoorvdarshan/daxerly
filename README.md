@@ -4,82 +4,42 @@
 
 # Daxerly
 
-### Your work has a price tag.
+Turn your GitHub activity into a thermal receipt. See what you shipped, put a playful dollar value on it, and share the result as a PNG or a link.
 
-Connect GitHub and Daxerly prints your last 24 hours of work as a thermal
-receipt — with an estimated dollar value for everything you shipped.
-
-<br/>
-
-[![Live](https://img.shields.io/badge/Live-daxerly.apoorvdarshan.com-E5A411?style=for-the-badge&logo=vercel&logoColor=white)](https://daxerly.apoorvdarshan.com)
-&nbsp;
-[![Price](https://img.shields.io/badge/Price-Free-16A34A?style=for-the-badge)](https://daxerly.apoorvdarshan.com)
-&nbsp;
-[![License: MIT](https://img.shields.io/badge/License-MIT-E5A411?style=for-the-badge)](LICENSE)
-
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io)
-[![Neon Postgres](https://img.shields.io/badge/Neon_Postgres-16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech)
-[![NextAuth](https://img.shields.io/badge/NextAuth.js-4-000000?style=for-the-badge)](https://next-auth.js.org)
-
-<br/>
+**[Try Daxerly for free](https://daxerly.apoorvdarshan.com)** · [Run locally](#-getting-started) · [MIT license](LICENSE)
 
 <img src="public/og.jpg" alt="Daxerly preview" width="620" />
 
 </div>
 
----
+## Print your first receipt
 
-**Daxerly** turns your daily activity into proof of work — formatted as a receipt.
-Sign in, connect **GitHub**, and generate a daily *work receipt* that lists what
-you shipped in the last 24 hours, with an estimated dollar value, a productivity
-tax, and a grand total. Download it, copy it as an image, or share a link. It's
-completely **free**.
+1. Choose **Start with GitHub**. Review the requested permissions: Daxerly asks for `read:user`, `user:email`, and `repo`. The last scope grants broad access, including to private repositories. The app stores your OAuth token in its database.
+2. On the dashboard, select **Generate Today's Receipt**. Each receipt is saved in your history.
+3. Download the PNG, copy the image, or share the receipt link. Anyone with the link can see the receipt, including your display name when available. The link also generates a social preview.
 
-## ✨ Features
+**What counts as “today”?** The interface says 24 hours, but the [GitHub integration](src/lib/integrations/github.ts) currently looks back **seven days**. It checks up to 100 commits per repository across the 10 most recently pushed repositories and reads up to 100 recent events for PRs, reviews, and issues. Busy weeks can be undercounted, and consecutive receipts can overlap.
 
-- **One-click work receipts** — pulls your last 24h of activity and prices it out
-- **GitHub-powered** — commits, pull requests, code reviews, and issues
-- **Thermal-receipt UI** — a pixel-crafted receipt you can download or copy as PNG
-- **Shareable** — every receipt gets its own page and social (OG) image
-- **Receipt history** — revisit everything you've generated
-- **Free & no lock-in** — sign in with GitHub and go
+## Where the total comes from
 
-## 🧾 How it works
+The [estimator](src/lib/summarizer.ts) assigns a fixed amount of time to each activity and prices it at **$150 per hour**.
 
-1. **Sign in** with GitHub (NextAuth with database-backed sessions).
-2. **Connect** — GitHub via OAuth; your access token is stored per user.
-3. **Generate** — Daxerly pulls the last 24 hours of activity from GitHub.
-4. **Pricing** — each activity type maps to an estimated time-per-unit, valued at
-   **$150/hr**, plus an **8.69% "productivity tax."**
-5. **Receipt** — the line items render as a thermal receipt you can save or share.
+| Line item | Time per item | Value per item |
+| --- | ---: | ---: |
+| Commit | 15 min | $37.50 |
+| Pull request opened | 45 min | $112.50 |
+| Code review | 15 min | $37.50 |
+| Issue closed | 30 min | $75.00 |
 
-> Valuations are a playful heuristic, not an invoice. 😄
-
-## 🔌 Integrations
-
-| Tool | What it reads |
-| --- | --- |
-| **GitHub** | Commits, pull requests opened, code reviews, issues |
-
-## 🛠 Tech Stack
-
-- **Framework:** Next.js 16 (App Router) · React 19 · TypeScript
-- **Styling:** Tailwind CSS
-- **Auth:** NextAuth.js v4 (GitHub) with the Prisma adapter and database sessions
-- **Database:** PostgreSQL on [Neon](https://neon.tech), via Prisma 7
-- **Image export:** html-to-image (receipts → PNG)
-- **Hosting:** Vercel
+For example, two commits and one opened pull request come to $187.50. The [receipt generator](src/app/api/generate/route.ts) adds an 8.69% “productivity tax” for a **$203.79** total. Treat it as a conversation starter. It doesn't measure hours worked or tell you what to invoice.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 20+
-- A PostgreSQL database (a free [Neon](https://neon.tech) project works great)
-- A GitHub OAuth app
+- Node.js 24 LTS and npm
+- A development [Neon](https://neon.tech) Postgres database (the app uses the Neon serverless adapter)
+- A GitHub OAuth app with homepage URL `http://localhost:3000`
 
 ### 1. Clone & install
 
@@ -94,6 +54,8 @@ npm install
 ```bash
 cp .env.example .env
 ```
+
+Fill in `.env` with your local settings. Keep this file out of version control.
 
 | Variable | Description |
 | --- | --- |
@@ -121,7 +83,7 @@ npx prisma generate         # generate the Prisma client
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open <http://localhost:3000> and follow the steps above with a GitHub account that has recent activity.
 
 ## 📁 Project Structure
 
@@ -143,12 +105,15 @@ prisma/
 └─ schema.prisma       # User · Account · Session · Connection · Receipt
 ```
 
-## ☁️ Deployment
+The app uses [Next.js](https://nextjs.org) 16 (App Router), React 19, [TypeScript](https://www.typescriptlang.org), and [Tailwind CSS](https://tailwindcss.com) 4. [NextAuth.js](https://next-auth.js.org) v4 uses [Prisma](https://www.prisma.io) 7 for database sessions. PNG export uses html-to-image.
 
-Runs on **Vercel** with a **Neon** Postgres database. Set the same env vars in
-your Vercel project, point production `NEXTAUTH_URL` and your GitHub OAuth
-callback URL at your domain (e.g. `https://your-domain/api/auth/callback/github`),
-and run `prisma migrate deploy` on release.
+## Deploying to Cloudflare Workers
+
+The repository targets Cloudflare Workers through OpenNext. For your own deployment:
+
+1. Set your Worker name, custom domain, and `NEXTAUTH_URL` in [wrangler.jsonc](wrangler.jsonc). Update the URL in the [build:cloudflare script](package.json) to match.
+2. Register the production GitHub OAuth callback on that domain at `/api/auth/callback/github`. Configure the database URL, NextAuth secret, and GitHub client ID and secret as Worker secrets.
+3. Apply migrations to the intended production database with `npx prisma migrate deploy`. With Wrangler authenticated, run `npm run build:cloudflare`, then `npm run deploy`.
 
 ## 🤝 Contributing
 
